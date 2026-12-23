@@ -1,5 +1,5 @@
-# Netlify — Tapariya Engineering B2B portal (v6.1 static build)
-# The repo stores the deployment bootstrap; the byte-exact v6.1 static export
+# Netlify — Tapariya Engineering B2B portal (v6.2.1 static build)
+# The repo stores the deployment bootstrap; the byte-exact v6.2.1 static export
 # is fetched and unpacked at build time (see netlify-fetch-build.sh).
 # Publish directory: out/
 
