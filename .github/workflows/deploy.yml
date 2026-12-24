@@ -1,0 +1,72 @@
+name: Build, link-check and deploy to Netlify
+
+# Automated GitHub -> Netlify CI.
+# Push to main (or a manual run): assemble out/ from the MD5-pinned static
+# export, run a lychee link check over the assembled site, then push the
+# production deploy straight to Netlify.
+#
+# Required repository secrets (Settings -> Secrets and variables -> Actions):
+#   NETLIFY_AUTH_TOKEN - Netlify personal access token
+#   NETLIFY_SITE_ID    - Netlify site API id (resplendent-cat-05e983)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: netlify-production-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Assemble, link-check, deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Assemble out/ (fetch + MD5-verify pinned export)
+        run: bash netlify-fetch-build.sh
+
+      - name: Sanity-check assembled export
+        run: |
+          test -f out/index.html || { echo "missing out/index.html"; exit 1; }
+          test -f out/sitemap.xml || { echo "missing out/sitemap.xml"; exit 1; }
+          echo "assembled files: $(find out -type f | wc -l)"
+
+      - name: Link check (lychee, report only)
+        uses: lycheeverse/lychee-action@v2
+        with:
+          # --root-dir resolves site-absolute links (/images/..., /sku/...)
+          # inside the assembled export; external https links are checked
+          # live but must never block the production deploy (report only,
+          # summary published to the run).
+          args: >-
+            --no-progress
+            --max-retries 2
+            --timeout 20s
+            --root-dir '${{ github.workspace }}/out'
+            './out/**/*.html'
+          format: markdown
+          output: lychee-report.md
+          fail: false
+          jobSummary: true
+
+      - name: Deploy to Netlify (production)
+        uses: nwtgck/actions-netlify@v3.0
+        with:
+          publish-dir: ./out
+          production-deploy: true
+          deploy-message: "GitHub Actions deploy ${{ github.sha }}"
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          enable-commit-comment: false
+          enable-pull-request-comment: false
+          overwrites-pull-request-comment: false
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+        timeout-minutes: 10
