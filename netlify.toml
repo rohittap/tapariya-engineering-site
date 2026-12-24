@@ -1,7 +1,8 @@
-# Netlify — Tapariya Engineering B2B portal (v6.2.2 static build)
-# The repo stores the deployment bootstrap; the byte-exact v6.2.2 static export
-# (v6.2.1 base + full entity-name titles + zero-missing @font-face rules)
-# is fetched and unpacked at build time (see netlify-fetch-build.sh).
+# Netlify — Tapariya Engineering B2B portal (v6.2.3 static build)
+# The repo stores the deployment bootstrap; the byte-exact v6.2.3 static export
+# (v6.2.2 base + /solutions/ RSC flight repair + unoptimized image config +
+# complete image references) is fetched and unpacked at build time
+# (see netlify-fetch-build.sh).
 # Publish directory: out/
 
 [build]
