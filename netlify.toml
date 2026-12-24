@@ -1,11 +1,13 @@
-# Netlify — Tapariya Engineering B2B portal (v6.2.4 static build)
-# The repo stores the deployment bootstrap; the byte-exact v6.2.4 static export
-# (v6.2.3 base + all quote-request forms wired to Forminit endpoint
-# /f/4n84x5s4gol with fi-* field naming — inline Technical RFQ on / and
-# /contact/, Quote Basket drawer in the client chunks, static RFQ form on the
-# tooling solutions page — legacy Netlify Forms removed, FAQ #02 manufacturer
-# list deduplicated to 35, catalog verification date December 24, 2026) is
-# fetched and unpacked at build time (see netlify-fetch-build.sh).
+# Netlify — Tapariya Engineering B2B portal (v6.2.5 static build)
+# The repo stores the deployment bootstrap; the byte-exact v6.2.5 static export
+# (v6.2.4 base + speed optimizations: Forminit SDK fetched lazily on first
+# RFQ/Quote Basket interaction — zero third-party cost on initial page load,
+# navbar logo resized to a crisp 480x148 (~92% smaller), brand logos capped at
+# 320px width, studio/category/industry art re-compressed at quality 82
+# (in-scope image weight cut ~51%), loading="eager" + fetchpriority="high"
+# only on the navbar logo and hero pump, loading="lazy" + decoding="async"
+# everywhere below the fold) is fetched and unpacked at build time
+# (see netlify-fetch-build.sh).
 # Publish directory: out/
 
 [build]
