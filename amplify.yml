@@ -1,0 +1,10 @@
+version: 1
+frontend:
+  phases:
+    build:
+      commands:
+        - bash netlify-fetch-build.sh
+  artifacts:
+    baseDirectory: out
+    files:
+      - '**/*'
